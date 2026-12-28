@@ -1,0 +1,27 @@
+# Harmony Draws Everything
+
+Draws a picture one line at a time and shows you how. Press Play and watch the pencil, or use Back and Next. "Draw on top" lets you trace on the page. (It used to be called Learn to Draw, and the folder and the id keep that name so that nothing saved is lost.)
+
+- 65,630 drawings: 326 animals in five versions each, 500 landscapes, 5,938 symbols and letters, and 57,562 perspective drawings, art-history studies in 100 styles, stick figure comics, technique studies (hatching, stippling, blending and 39 more), dinosaurs, dragons, unicorns, mermaids, monsters, robots, planets, food, sweets, toys, tools, clothes, jewels, instruments, holidays, pirates, mazes, hearts, stars, cats, dogs, birds, trees, houses, vehicles, household objects, cityscapes, naturescapes, flowers, leaves, plush animals, fish, mandalas, people, buildings, stained glass windows and more
+- The page takes its colours from the drawing: the opposite colour while you draw, then the drawing's own colour when it is finished
+- Every line plays a note, and every colour has its own key. "Notes on" turns it off
+
+## How to add drawings
+
+1. Put your file in this folder, for example `boats.js`. It adds to the list `FLOWERS` with the tools in `sketch.js`, like `fish.js` does. Every drawing needs its own `id`.
+2. Run `node build.js`. The first run looks at every drawing (about three minutes); after that only new or changed files are looked at.
+3. Commit your file and the folder `built`.
+
+That is all. **Do not add script tags to `index.html`, and do not add counts anywhere.** The new file gets its own tile in the gallery by itself. To give it a nicer name, a place in the order or another cover picture, add a line to `TILES` and `ORDER` at the top of `build.js`.
+
+## What is what
+
+- `index.html`, `harmony.js`: the page, the player, the colours, the notes and the gallery
+- `engine.js`: works out drawings and paints the small pictures, in the background. A file of drawings is fetched only when somebody opens something from it
+- `build.js`: makes the folder `built` from the drawing files. Each file is wrapped on its own, so a helper with the same name in two files cannot break anything
+- `sketch.js`: the drawing engine. It hides the lines that pass behind something in front
+- Every other `.js` file here holds drawings. The animals are `rig-quad.js` to `critters.js`, and the landscapes are `scene-kit.js`, `scenes1.js` and `scenes2.js`
+- Finished drawings are remembered in this browser
+- Lettering: Shantell Sans, under the SIL Open Font License (`fonts/`). Symbol shapes come from DejaVu Sans and Noto Sans CJK
+
+Produced by Jack Orville Rose Jr
